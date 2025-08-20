@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  account-service-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      # Mount source code for hot reload
+      - .:/app
+      # Exclude node_modules and other directories
+      - /app/tmp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
